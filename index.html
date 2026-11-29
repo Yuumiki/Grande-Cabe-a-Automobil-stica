@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GRANDE Cabeça Automobilistica // versao vice city</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Yellowtail&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #120722;
+      background-image: linear-gradient(180deg, #1f0c38 0%, #0e0618 50%, #1a0826 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 95px;
+    }
+
+    /* HUD SUPERIOR */
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background-color: #0d0517;
+      border-bottom: 1px solid #ff2a85;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .hud-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #00f0ff;
+      letter-spacing: 1px;
+    }
+
+    .wanted-stars {
+      color: #ffd700;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 28px 18px 18px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .hero span {
+      font-family: 'Yellowtail', cursive;
+      font-size: 2.7rem;
+      color: #ff2a85;
+      display: block;
+      margin-top: -6px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: #e0d4f5;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* CONTAINER & CARDS */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: #1b0d30;
+      border: 1px solid #00f0ff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background-color: #ff2a85;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #ff2a85;
+      margin-bottom: 12px;
+      background-color: #261242;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d1b3ff;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: #00f0ff;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #eae0fa;
+    }
+
+    /* MINI-GAME */
+    .selector-group {
+      margin-bottom: 12px;
+    }
+
+    .selector-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #d1b3ff;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .options-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      flex: 1;
+      padding: 10px 6px;
+      background-color: #291547;
+      border: 1px solid #523285;
+      border-radius: 10px;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.active {
+      background-color: #4a154b;
+      border-color: #ff2a85;
+    }
+
+    .game-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #00f0ff;
+      background-color: #120722;
+      margin-top: 10px;
+    }
+
+    canvas#viceGame {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+
+    .game-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      padding: 14px 6px;
+      background-color: #143642;
+      border: 1px solid #00f0ff;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-mission {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: #ff2a85;
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    #mission-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .mission-title {
+      font-family: 'Yellowtail', cursive;
+      font-size: 3.3rem;
+      color: #ffd700;
+    }
+
+    .mission-sub {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 10px;
+      max-width: 430px;
+      line-height: 1.5;
+    }
+
+    .radio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #0f071a;
+      border-top: 1px solid #00f0ff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 500;
+    }
+
+    .radio-station {
+      font-size: 0.7rem;
+      color: #ff2a85;
+      font-weight: 700;
+      display: block;
+    }
+
+    .radio-track {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-play {
+      background-color: #00f0ff;
+      color: #000000;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    #radio-modal {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 68px;
+      display: none;
+      justify-content: center;
+      z-index: 600;
+      padding: 12px;
+      pointer-events: none;
+    }
+
+    #radio-modal.open {
+      display: flex;
+    }
+
+    .radio-player {
+      width: min(100%, 480px);
+      background-color: #0f071a;
+      border: 1px solid #00f0ff;
+      border-radius: 14px;
+      box-shadow: 0 -8px 30px rgba(0, 240, 255, 0.18);
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    .radio-player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px 8px 14px;
+    }
+
+    .radio-player-header span {
+      color: #ff2a85;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .radio-close {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* SEÇÃO ABRA QUANDO (6 CARTAS) */
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.letter-btn {
+  background-color: #261242;
+  border: 1px solid #ff2a85;
+  border-radius: 12px;
+  padding: 14px 10px;
+  color: #ffffff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.letter-btn:active {
+  transform: scale(0.96);
+  background-color: #4a154b;
+}
+
+.letter-icon {
+  font-size: 1.5rem;
+}
+
+.letter-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #eae0fa;
+  line-height: 1.3;
+}
+
+/* MODAL DE LEITURA DA CARTA */
+#letter-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 3, 18, 0.92);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2500;
+  padding: 20px;
+}
+
+.letter-box {
+  background-color: #1b0d30;
+  border: 2px solid #00f0ff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
+  position: relative;
+  animation: popLetter 0.25s ease-out;
+}
+
+@keyframes popLetter {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.letter-box-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ff2a85;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.letter-box h3 {
+  font-size: 1.25rem;
+  color: #00f0ff;
+  margin-bottom: 12px;
+}
+
+.letter-box p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #f3ebff;
+  white-space: pre-line;
+  margin-bottom: 20px;
+}
+
+.btn-close-letter {
+  width: 100%;
+  padding: 12px;
+  background-color: #ff2a85;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.letter-password {
+  display: none;
+  margin-bottom: 18px;
+}
+
+.letter-password label {
+  display: block;
+  color: #d1b3ff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.letter-password input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #523285;
+  border-radius: 10px;
+  background-color: #261242;
+  color: #ffffff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.letter-password input:focus {
+  border-color: #00f0ff;
+}
+
+.letter-password-error {
+  min-height: 18px;
+  color: #ff2a85;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.letter-unlock-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #00f0ff;
+  color: #000000;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+
+  <header class="hud-top">
+    <span class="hud-tag">NFC UNLOCKED // PLAYER 1 & 2</span>
+    <div class="wanted-stars">★★★★★</div>
+  </header>
+
+  <section class="hero">
+    <h1>Bem-vindo a</h1>
+    <span>Nossa Vice City</span>
+    <p>Você desbloqueou o final secreto! vai ter que passar o resto da vida me aturando mwahaha!! </p>
+  </section>
+
+  <main class="container">
+    
+    <!-- CARD 1: MEMÓRIA -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">Missão #01</span>
+        <span style="font-size: 0.75rem; color: #aaa;">PARCEIROS DE CRIME</span>
+      </div>
+      <img src="fofos.jpg" alt="Nossa foto" class="photo-placeholder">      <h2>O Início de Tudo</h2>
+      <p>Foi aqui que a nossa história começou, parece que foi ontem. Passamos por dificuldades, momentos incríveis, vencemos medos (vc até jogou lol) e quero continuar nessa jornada ao seu lado até conquistarmos a nossa "vice city". Te amo cabeçudo</p>
+    </article>
+
+    <!-- CARD 2: MINI-GAME -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">Mini-Game // Roube a sacola!</span>
+        <span style="font-size: 0.75rem; color: #00f0ff;" id="high-score-display">RECORDE: 0</span>
+      </div>
+      <h2>Rolê em Vice City</h2>
+      <p style="margin-bottom: 12px; font-size: 0.82rem;">Escolha seu player e a sua máquina mortífera, desvie das cebolas nojentas e salve os sacolinos!</p>
+
+      <div class="selector-group">
+        <span class="selector-label">1. Escolha o Piloto Cabeçudo:</span>
+        <div class="options-row" id="char-selector">
+          <button class="opt-btn active" onclick="selectChar('girl', this)">Becinha</button>
+          <button class="opt-btn" onclick="selectChar('boy', this)">Becinho</button>
+        </div>
+      </div>
+
+      <div class="selector-group">
+        <span class="selector-label">2. Escolha o Carro:</span>
+        <div class="options-row" id="car-selector">
+          <button class="opt-btn active" onclick="selectCar('#4DFF00', this)"> Lancer Verde da yuumi</button>
+          <button class="opt-btn" onclick="selectCar('#222280', this)"> Eclipse Azul do laco</button>
+          <button class="opt-btn" onclick="selectCar('#ffffff', this)"> Gol branco dos brabo</button>
+        </div>
+      </div>
+
+      <div class="game-wrapper">
+        <canvas id="viceGame" width="320" height="360"></canvas>
+      </div>
+
+      <div class="game-controls">
+        <button class="ctrl-btn" onclick="moveLane(-1)">◀ ESQ</button>
+        <button class="ctrl-btn" onclick="startOrRestartGame()" id="game-action-btn" style="background-color: #4a154b; border-color: #ff2a85;">▶ JOGAR</button>
+        <button class="ctrl-btn" onclick="moveLane(1)">DIR ▶</button>
+      </div>
+    </article>
+
+    <!-- CARD 3: 6 CARTAS ABRA QUANDO -->
+    <article class="card">
+      <div class="card-header">
+        <span class="badge">Arquivos Secretos</span>
+        <span style="font-size: 0.75rem; color: #00f0ff;">6 MENSAGENS</span>
+      </div>
+      <h2>Abra Quando...</h2>
+      <p style="font-size: 0.82rem;">Agora eu posso estar sempre aqui com você quando precisar. Escolha uma cartinha:</p>
+
+      <div class="letters-grid">
+        <button type="button" class="letter-btn" onclick="openLetter(0)">
+          <span class="letter-icon">★</span>
+          <span class="letter-label">Estiver com saudade</span>
+        </button>
+
+        <button type="button" class="letter-btn" onclick="openLetter(1)">
+          <span class="letter-icon">★</span>
+          <span class="letter-label">Tiver um dia difícil</span>
+        </button>
+
+        <button type="button" class="letter-btn" onclick="openLetter(2)">
+          <span class="letter-icon">★</span>
+          <span class="letter-label">Estiver puto</span>
+        </button>
+
+        <button type="button" class="letter-btn" onclick="openLetter(3)">
+          <span class="letter-icon">★</span>
+          <span class="letter-label">A gente brigar</span>
+        </button>
+
+        <button type="button" class="letter-btn" onclick="openLetter(4)">
+          <span class="letter-icon">★</span>
+          <span class="letter-label">Conquistar algo</span>
+        </button>
+
+        <button type="button" class="letter-btn" onclick="openLetter(5)">
+          <span class="letter-icon">★</span>
+          <span class="letter-label">Nos casarmos</span>
+        </button>
+      </div>
+    </article>
+
+    <button class="btn-mission" onclick="showMissionPassed()">Completar Missão de Hoje</button>
+
+  </main>
+
+  <div id="mission-overlay" onclick="this.style.display='none'">
+    <div class="mission-title">Missão de Hoje</div>
+    <div class="mission-sub" id="mission-task"></div>
+    <p style="margin-top: 15px; font-size: 0.85rem; color: #ccc;">(Toque na tela para fechar)</p>
+  </div>
+
+  <!-- MODAL PARA LER A CARTA -->
+<div id="letter-modal" onclick="closeLetterOnBg(event)">
+  <div class="letter-box">
+    <span class="letter-box-tag" id="modal-tag">ARQUIVO DESBLOQUEADO</span>
+    <h3 id="modal-title">Título da Carta</h3>
+    <p id="modal-text">Texto da carta...</p>
+    <div class="letter-password" id="letter-password">
+      <label for="letter-password-input">Digite a senha para desbloquear esta carta:</label>
+      <input id="letter-password-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+      <div class="letter-password-error" id="letter-password-error"></div>
+      <button type="button" class="letter-unlock-btn" onclick="unlockLetter()">Desbloquear Carta</button>
+    </div>
+    <button class="btn-close-letter" onclick="closeLetter()">Fechar Carta ✖</button>
+  </div>
+</div>
+
+  <footer class="radio-bar">
+    <div class="radio-info">
+      <span class="radio-station">📻 VICE LOVE FM 01.01</span>
+      <span class="radio-track">Nossa Música Tema</span>
+    </div>
+    <button type="button" class="btn-play" onclick="toggleRadio()" id="play-btn">▶ TOCAR</button>
+  </footer>
+
+  <div id="radio-modal" onclick="closeRadioOnBg(event)">
+    <div class="radio-player">
+      <div class="radio-player-header">
+        <span>VICE LOVE FM // Spotify</span>
+        <button type="button" class="radio-close" onclick="closeRadio()" aria-label="Fechar rádio">✖</button>
+      </div>
+      <iframe
+        data-testid="embed-iframe"
+        style="border-radius:0 0 12px 12px"
+        src="https://open.spotify.com/embed/playlist/6h4NcpHklnePAZ6c0BrnAl?utm_source=generator&theme=0&si=21ec7010f8c24ded"
+        width="100%"
+        height="352"
+        frameBorder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Playlist Vice Love FM"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    const missions = [
+      "Declare seu amor para a Yuumi agora mesmo — ela vai gostar disso. ❤️",
+      "Mande um áudio dizendo qual foi o seu momento favorito nosso essa semana.",
+      "Dê um abraço apertado de 10 segundos na Yuumi na próxima vez que se encontrarem (sem fugir!).",
+      "Envie uma foto sua agora com cara de piloto de fuga em Vice City.",
+      "Escolha um filme ou jogo para a gente zerar juntos no modo Co-Op.",
+      "Mande uma mensagem aleatória dizendo 'Te amo cabeçuda' sem explicar o motivo.",
+      "Pague um lanche ou doce favorito da Yuumi na próxima missão presencial. 🍔",
+      "Faça um elogio sincero para a Yuumi agora (vale +500 de respeito na gangue).",
+      "Mande uma música que te faz lembrar da gente tocando na rádio de Vice City. 📻",
+      "Prometa um rolê noturno de carro sem destino ouvindo nossas músicas.",
+      "Compre flores para a Yuumi na próxima missão.",
+      "Poste uma declaração de amor para a Yuumi nas redes sociais (vale +1000 de pontos de romance).",
+      "Chame a Yuumi para lavar o carro juntos e faça uma competição de quem deixa mais brilhante.",
+      "Mande uma mensagem de voz com uma cantada improvisada para a Yuumi (vale +300 de charme).",
+      "Jogue um mini-game de corrida com a Yuumi (vale +200 de diversão).",
+      "Sempre seja gentil e carinhoso com a Yuumi, mesmo quando estiverem em missões difíceis.",
+      "Abra o seu coração com a Yuumi isso vai fortalecer a nossa relação e nos deixar mais próximos."
+    ];
+
+    let lastMissionIndex = -1;
+
+    function showMissionPassed() {
+      let missionIndex;
+
+      do {
+        missionIndex = Math.floor(Math.random() * missions.length);
+      } while (missionIndex === lastMissionIndex);
+
+      lastMissionIndex = missionIndex;
+      document.getElementById('mission-task').innerText = missions[missionIndex];
+      document.getElementById('mission-overlay').style.display = 'flex';
+    }
+
+    let radioOpen = false;
+
+    function toggleRadio() {
+      radioOpen = !radioOpen;
+      document.getElementById('radio-modal').classList.toggle('open', radioOpen);
+      const btn = document.getElementById('play-btn');
+      btn.innerText = radioOpen ? '⏸ FECHAR' : '▶ TOCAR';
+    }
+
+    function closeRadio() {
+      radioOpen = false;
+      document.getElementById('radio-modal').classList.remove('open');
+      document.getElementById('play-btn').innerText = '▶ TOCAR';
+    }
+
+    function closeRadioOnBg(event) {
+      if (event.target.id === 'radio-modal') closeRadio();
+    }
+
+    const canvas = document.getElementById('viceGame');
+    const ctx = canvas.getContext('2d');
+
+    function drawRoundedBox(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    let selectedChar = 'girl';
+    let selectedCarColor = '#4DFF00';
+    let gameRunning = false;
+    let gameOver = false;
+    let animationFrameId = null;
+    let score = 0;
+    let highScore = 0;
+    let speed = 3.5;
+    let roadOffset = 0;
+
+    const lanes = [65, 160, 255];
+    let currentLane = 1;
+    let playerX = lanes[1];
+    const playerY = 275;
+
+    let items = [];
+    let frameCount = 0;
+
+    function selectChar(charType, btn) {
+      selectedChar = charType;
+      document.querySelectorAll('#char-selector .opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!gameRunning) drawIdleScreen();
+    }
+
+    function selectCar(color, btn) {
+      selectedCarColor = color;
+      document.querySelectorAll('#car-selector .opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!gameRunning) drawIdleScreen();
+    }
+
+    function moveLane(dir) {
+      if (!gameRunning) return;
+      currentLane = Math.max(0, Math.min(2, currentLane + dir));
+    }
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (!gameRunning) {
+        startOrRestartGame();
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const touchX = e.touches[0].clientX - rect.left;
+      if (touchX < rect.width / 2) {
+        moveLane(-1);
+      } else {
+        moveLane(1);
+      }
+    }, { passive: false });
+
+    function startOrRestartGame() {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      score = 0;
+      speed = 3.5;
+      currentLane = 1;
+      playerX = lanes[1];
+      items = [];
+      frameCount = 0;
+      gameOver = false;
+      gameRunning = true;
+      document.getElementById('game-action-btn').innerText = ' REINICIAR';
+      animationFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function drawPlayer(x, y) {
+      ctx.save();
+      ctx.translate(x, y);  
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+      drawRoundedBox(-24, -32, 48, 70, 12);
+      ctx.fill();
+
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(-26, -22, 6, 16);
+      ctx.fillRect(20, -22, 6, 16);
+      ctx.fillRect(-26, 12, 6, 16);
+      ctx.fillRect(20, 12, 6, 16);
+
+      ctx.fillStyle = selectedCarColor;
+      drawRoundedBox(-22, -35, 44, 68, 10);
+      ctx.fill();
+
+      ctx.fillStyle = '#1d0d30';
+      drawRoundedBox(-16, -12, 32, 30, 6);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(0, 240, 255, 0.45)';
+      ctx.fillRect(-17, -18, 34, 6);
+
+      ctx.fillStyle = '#fff9b0';
+      ctx.fillRect(-18, -36, 8, 4);
+      ctx.fillRect(10, -36, 8, 4);
+
+      ctx.fillStyle = '#ffdfc4';
+      ctx.beginPath();
+      ctx.arc(0, 4, 15, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (selectedChar === 'girl') {
+        ctx.fillStyle = '#ff7eb9';
+        ctx.beginPath();
+        ctx.arc(0, 6, 16.5, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.fill();
+        ctx.fillStyle = '#ff2a85';
+        ctx.beginPath();
+        ctx.arc(-5, -11, 4, 0, Math.PI * 2);
+        ctx.arc(5, -11, 4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#3b2314';
+        ctx.beginPath();
+        ctx.arc(0, 5, 16, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.fill();
+        ctx.fillStyle = '#00f0ff';
+        ctx.beginPath();
+        ctx.arc(0, -2, 13, Math.PI, 0);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#111111';
+      ctx.beginPath();
+      ctx.arc(-5, 2, 2.3, 0, Math.PI * 2);
+      ctx.arc(5, 2, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-5.7, 1.2, 0.9, 0, Math.PI * 2);
+      ctx.arc(4.3, 1.2, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawRoad() {
+      ctx.fillStyle = '#160b28';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#261142';
+      ctx.fillRect(0, 0, 22, canvas.height);
+      ctx.fillRect(canvas.width - 22, 0, 22, canvas.height);
+
+      ctx.fillStyle = '#ff2a85';
+      ctx.fillRect(20, 0, 3, canvas.height);
+      ctx.fillRect(canvas.width - 23, 0, 3, canvas.height);
+
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([22, 22]);
+      ctx.lineDashOffset = -roadOffset;
+
+      ctx.beginPath();
+      ctx.moveTo(112, 0);
+      ctx.lineTo(112, canvas.height);
+      ctx.moveTo(208, 0);
+      ctx.lineTo(208, canvas.height);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawIdleScreen() {
+      drawRoad();
+      drawPlayer(lanes[1], playerY);
+
+      ctx.fillStyle = 'rgba(14, 6, 24, 0.82)';
+      ctx.fillRect(25, 110, canvas.width - 50, 105);
+      ctx.strokeStyle = '#ff2a85';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(25, 110, canvas.width - 50, 105);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PRONTO PARA ACELERAR?', canvas.width / 2, 148);
+
+      ctx.fillStyle = '#00f0ff';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('Toque na tela ou em JOGAR', canvas.width / 2, 175);
+      ctx.fillText('Desvie das cebolas e resgate os sacolinos', canvas.width / 2, 195);
+    }
+
+    function spawnItem() {
+      const lane = Math.floor(Math.random() * 3);
+      const isHeart = Math.random() < 0.38;
+      items.push({
+        lane: lane,
+        x: lanes[lane],
+        y: -30,
+        type: isHeart ? 'heart' : 'obstacle'
+      });
+    }
+
+    function gameLoop() {
+      if (!gameRunning) return;
+
+      frameCount++;
+      roadOffset = (roadOffset + speed) % 44;
+
+      if (frameCount % 300 === 0) speed += 0.35;
+      if (frameCount % 55 === 0) spawnItem();
+
+      const targetX = lanes[currentLane];
+      playerX += (targetX - playerX) * 0.25;
+
+      drawRoad();
+
+      ctx.font = '26px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        item.y += speed;
+
+        ctx.fillText(item.type === 'heart' ? '🐈' : '🧅', item.x, item.y);
+
+        const dx = Math.abs(item.x - playerX);
+        const dy = Math.abs(item.y - playerY);
+
+        if (dx < 28 && dy < 34) {
+          if (item.type === 'heart') {
+            score += 10;
+            items.splice(i, 1);
+          } else {
+            gameRunning = false;
+            gameOver = true;
+            if (score > highScore) {
+              highScore = score;
+              document.getElementById('high-score-display').innerText = 'RECORDE: ' + highScore;
+            }
+          }
+        } else if (item.y > canvas.height + 30) {
+          if (item.type === 'obstacle') score += 1;
+          items.splice(i, 1);
+        }
+      }
+
+      drawPlayer(playerX, playerY);
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+      ctx.fillRect(26, 8, 110, 26);
+      ctx.fillStyle = '#00f0ff';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('SACOLINOS RESGATADOS: ' + score, 34, 21);
+
+      if (gameOver) {
+        ctx.fillStyle = 'rgba(14, 6, 24, 0.88)';
+        ctx.fillRect(25, 115, canvas.width - 50, 115);
+        ctx.strokeStyle = '#ff2a85';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(25, 115, canvas.width - 50, 115);
+
+        ctx.fillStyle = '#ff2a85';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SE BOLADO!', canvas.width / 2, 150);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('Pontuação Final: ' + score, canvas.width / 2, 178);
+
+        ctx.fillStyle = '#00f0ff';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('Toque para jogar de novo', canvas.width / 2, 205);
+        animationFrameId = null;
+        return;
+      }
+
+      animationFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    drawIdleScreen();
+
+const lettersData = [
+  {
+    tag: "ARQUIVO #01 // saodad",
+    title: "Abra quando estiver com saudade",
+    text: "Oii meu amorzinho, eu também estou morrendo de saudade. Saiba que se eu estivesse ai com vc eu provavelmente estaria te abraçando muito, te enchendo de beijinhos e talvez fazendo uma massagem, uma comidinha gostosa, sapequices ou te olhando de lado igual o cavalo. Não sei se no momento que você tá lendo isso a gente não consegue se ver mas pode me chamar que vou aí correndo, não importa onde você esteja. Você é o meu lugar preferido no mundo todinho, eu te amo infinitos gatinho<3"
+  },
+  {
+    tag: "ARQUIVO #02 // :c",
+    title: "Abra quando tiver um dia difícil",
+    text: "oii meu amor, sinto muito por seu dia não estar sendo tão legal, eu não sei o que aconteceu, mas caso queira pode me mandar mensagem que eu vou ouvir tudo e fazer o possivel pra te animar ok? Não precisa ter vergonha de pedir. Eu tenho muito orgulho de te conhecer, de poder dizer que meu namorado é um cara lindo, inteligente, esforçado e que eu amo mais q tudinho. Prometo que é só um dia ruim ok? agora vamos fazer algo legal pra te animar, quer sair? jogar algo?"
+  },
+  {
+    tag: "ARQUIVO #03 // Grrrr",
+    title: "Abra quando estiver puto",
+    text: "oi meu bem, eu imagino que não tá nada fácil. Sei que esse ponto é algo difícil de controlar pra vc, talvez você tenha se isolado pra se acalmar, sei que isso te ajuda mas gostaria que vc soubesse que vc não tá sozinho ok? te amo muitão e tô torcendo pra essa coisa ruim passar logo. Eu sei que vc odeia banhos gelados mas eles costumam aliviar o estresse, comer algo docinho ou gostoso também ajuda e acabei de ler que caminhada também, seja lá o que você for fazer eu tô aqui com você <3 se quiser me manda uma mensagem viu? te amo meu cabecinha"
+  },
+  {
+    tag: "ARQUIVO #04 // carta do John",
+    title: "Abra quando a gente brigar",
+    text: "Oi amorzinho, acho que de todas as cartas essa é uma das que mais funciona, você sempre fala que quando sou carinhosa com você quando a gente briga e porque estou forçando, bem eu escrevi essa antes da gente brigar então não conta mwahahaha! Eu não swi o que aconteceu, talvez a bruna do futuro esteja chateada com vc, talvez vc esteja chateado com ela, talvez vcs possam até ter terminado. Mas eu posso te assegurar uma coisa, eu amo você, mesmo depois de todas as brigas, todos os nossos erros eu gosto muito de vc e acredito muito em vc. Essas palavras estão aqui pra sempre, eu posso não conseguir dizer elas pra vc no momento que você está lendo, mas elas são eternas, mesmo que eu esteja chateada agora, ou que vc esteja chateado, eu te amo e gostaria muito de resolver isso. Me manda uma mensagem se conseguir, se vc achar que eu devo te pedir desculpas por algo (ou vice e versa), não hesite em falar ok? Nós vamos passar por isso eu te amo meu amor, fica bem"
+  },
+  {
+    tag: "ARQUIVO #05 // MISSION PASSED",
+    title: "Abra quando conquistar algo",
+    text: "ADVINHA QUEM SEMPRE ACREDITOU NESSE GATÃO ATRÁS DA TELA??? AAAAAAAmeus parabéns meu amor, no momento eu não sei exatamente oq vc conquistou mas PARABEEEENS! vc é o cara mais inteligente e esforçado que eu conheço, eu acredito muito em vc, nas curiosidades estupidamente aleatórias sobre mecânica, física, espaço ou sei lá o que kkkk. Seja lá o que tenha acontecido eu tenho a plena certeza que você merece isso e muito mais meu amor, espero poder ver todas as milhares de conquistas e sorrisos que ainda estão por vir. nunca desista doq vc ama ou quer conquistar ok? você é incrivel meu amoriro lindo aaa te amo amo amo"
+  },
+  {
+    tag: "ARQUIVO #06 // Conseguimos.",
+    title: "Abra quando nos casarmos",
+    text: "uau, então a gente conseguiu mesmo? como as coisas estão? eu tenho muuuitas perguntas meu amor, as coisas de onde eu estou agora não estão ruins, mas ainda estão meio confusas e sei lá, turbulentas eu acho. Eu sempre amei muito você, não sei exatamente quando decidi que não ia desistir mas desde então eu não parei. Admiro seu esforço, eu sei que é cansativo pra vc. Vejo vc se desgastando com trabalho, questões da sua casa atualmente, faculdade e a cada dia q passa eu vejo um homem cada vez mais incrível e dedicado. Eu espero que a gente esteja bem, espero que estejamos felizes na nossa casa, a gente tem um gato? Um filho? Nossos pcs ficam um do lado do outro? Como foi o pedido de casamento? Eu queria ter essas respostas agora, é meio louco pensar que você vai estar falando com versão de mim no passado, é quase um okarun com um final feliz kkkk. Eu vou parar de escrever pra não ficar imenso, mas saiba que eu te amo ok? em todas as timelines, no passado, presente e futuro, pra sempre. Te amo cabeção (vc ainda me chama assim?)"
+  }
+];
+
+function openLetter(index) {
+  const letter = lettersData[index];
+  document.getElementById('modal-tag').innerText = letter.tag;
+  document.getElementById('modal-title').innerText = letter.title;
+  document.getElementById('modal-text').innerText = letter.text;
+  document.getElementById('letter-password').style.display = 'none';
+  document.getElementById('letter-password-error').innerText = '';
+  document.getElementById('letter-password-input').value = '';
+
+  if (index === 5) {
+    document.getElementById('modal-tag').innerText = 'ARQUIVO BLOQUEADO // ÚLTIMA CARTA';
+    document.getElementById('modal-title').innerText = 'Carta Secreta';
+    document.getElementById('modal-text').innerText = 'Esta carta está protegida.';
+    document.getElementById('letter-password').style.display = 'block';
+  }
+
+  document.getElementById('letter-modal').style.display = 'flex';
+
+  if (index === 5) {
+    document.getElementById('letter-password-input').focus();
+  }
+}
+
+function unlockLetter() {
+  const input = document.getElementById('letter-password-input');
+
+  if (input.value !== '1947') {
+    document.getElementById('letter-password-error').innerText = 'Senha incorreta.';
+    input.select();
+    return;
+  }
+
+  const letter = lettersData[5];
+  document.getElementById('modal-tag').innerText = letter.tag;
+  document.getElementById('modal-title').innerText = letter.title;
+  document.getElementById('modal-text').innerText = letter.text;
+  document.getElementById('letter-password').style.display = 'none';
+  document.getElementById('letter-password-error').innerText = '';
+}
+
+function closeLetter() {
+  document.getElementById('letter-modal').style.display = 'none';
+  document.getElementById('letter-password').style.display = 'none';
+  document.getElementById('letter-password-error').innerText = '';
+  document.getElementById('letter-password-input').value = '';
+}
+
+function closeLetterOnBg(event) {
+  if (event.target.id === 'letter-modal') {
+    closeLetter();
+  }
+}
+
+document.getElementById('letter-password-input').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') unlockLetter();
+});
+
+  </script>
+</body>
+</html>
